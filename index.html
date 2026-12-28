@@ -49,17 +49,22 @@ svg{display:block}
 /* ===== screen ===== */
 .screen{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 16px calc(20px + var(--safe-b));display:flex;flex-direction:column}
 .screen.center{justify-content:center}
+.readywrap{flex:1;display:flex;flex-direction:column;min-height:0}
+.readycenter{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:24px}
 .fadein{animation:in .2s ease-out}
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 /* ===== home tiles ===== */
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:center;padding:4px 0;flex:1}
 .tile{background:#fff;border:1px solid var(--line);border-radius:26px;aspect-ratio:1/1;
-  display:grid;place-items:center;box-shadow:0 2px 6px rgba(15,76,58,.06);transition:transform .12s}
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 8px 12px;
+  box-shadow:0 2px 6px rgba(15,76,58,.06);transition:transform .12s}
 .tile:active{transform:scale(.96)}
 .tile.wide{grid-column:span 2;aspect-ratio:2.15/1}
-.tile svg{width:auto;height:auto;max-width:64%;max-height:64%}
-.tile.wide svg{max-width:34%;max-height:88%}
+.tile .ico{flex:1;min-height:0;width:100%;display:grid;place-items:center}
+.tile .ico svg{max-width:100%;max-height:100%;width:auto;height:auto}
+.tile .lbl{font-size:13px;font-weight:700;color:var(--emerald);line-height:1.25;text-align:center;letter-spacing:0}
+.tile.wide .lbl{font-size:13.5px}
 
 /* ===== activity ===== */
 .act{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;width:100%}
@@ -195,6 +200,7 @@ p.sub{margin:0 0 14px;color:var(--muted);font-size:14.5px}
 <body>
 <div class="app">
   <header class="bar">
+    <button class="ibtn hide" id="backBtn" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="ibtn hide" id="homeBtn" aria-label="البيت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-6h4v6"/></svg></button>
     <div class="grow"></div>
     <button class="ibtn hide" id="replayBtn" aria-label="اسمع تاني"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v5h5"/><path d="M4.6 14A8.5 8.5 0 1 0 6 5.6"/><path d="M12 9v4l3 2"/></svg></button>
@@ -547,10 +553,18 @@ const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + St
 const num = (n) => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const art = (k) => ART[k] || '';
 const NUMS = ['واحد', 'اتنين', 'تلاتة', 'أربعة'];
+function pl(n, one, two, few, many) {
+  const v = Number(n) % 100;
+  if (v === 1) return one;
+  if (v === 2) return two;
+  if (v >= 3 && v <= 10) return few;
+  return many;
+}
 const screen = $('#screen');
 const homeBtn = $('#homeBtn');
 const replayBtn = $('#replayBtn');
 const momBtn = $('#momBtn');
+const backBtn = $('#backBtn');
 
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg>';
 const AGAIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v5h5"/><path d="M4.6 14A8.5 8.5 0 1 0 6 5.6"/></svg>';
@@ -718,9 +732,11 @@ function praise(id) { VOICE.say(PRAISE[Math.floor(Math.random() * PRAISE.length)
 /* ---------- الشاشات ---------- */
 function renderHome() {
   homeBtn.classList.add('hide');
+  backBtn.classList.add('hide');
   replayBtn.classList.add('hide');
   state.sid = null;
-  const tiles = SECTIONS.map((s, i) => '<button class="tile' + (i === 4 ? ' wide' : '') + '" data-s="' + s.id + '">' + art(s.icon) + '</button>').join('');
+  const tiles = SECTIONS.map((s, i) => '<button class="tile' + (i === 4 ? ' wide' : '') + '" data-s="' + s.id + '">' +
+    '<span class="ico">' + art(s.icon) + '</span><span class="lbl">' + esc(s.title) + '</span></button>').join('');
   mount('<div class="tiles">' + tiles + '</div>');
   $$('[data-s]').forEach(b => b.onclick = () => { location.hash = '#/s/' + b.dataset.s; });
 }
@@ -729,9 +745,11 @@ function renderSection(sid) {
   const s = SECTIONS.find(x => x.id === sid);
   if (!s) return renderHome();
   state.sid = sid;
+  backBtn.classList.add('hide');
   homeBtn.classList.remove('hide');
   replayBtn.classList.add('hide');
-  const tiles = s.acts.map(a => '<button class="tile" data-a="' + a.id + '">' + art(a.tile) + '</button>').join('');
+  const tiles = s.acts.map(a => '<button class="tile" data-a="' + a.id + '">' +
+    '<span class="ico">' + art(a.tile) + '</span><span class="lbl">' + esc(a.title) + '</span></button>').join('');
   mount('<div class="tiles">' + tiles + '</div>');
   $$('[data-a]').forEach(b => b.onclick = () => { location.hash = '#/a/' + sid + '/' + b.dataset.a; });
 }
@@ -748,14 +766,15 @@ function renderReady(sid, aid) {
   if (!a) return renderHome();
   homeBtn.classList.remove('hide');
   replayBtn.classList.add('hide');
-  mount('<button class="back" id="bk">' + BACK + '</button>' +
-    '<div class="momcard"><span class="momtag">لماما</span><p>' + esc(a.mom) + '</p></div>' +
-    '<button class="btn primary" id="startBtn">يلا نبدأ</button>', true);
-  $('#bk').onclick = () => { location.hash = '#/s/' + sid; };
+  backBtn.classList.remove('hide');
+  backBtn.onclick = () => { location.hash = '#/s/' + sid; };
+  mount('<div class="readycenter"><div class="momcard"><span class="momtag">لماما</span><p>' + esc(a.mom) + '</p></div>' +
+    '<button class="btn primary" id="startBtn">يلا نبدأ</button></div>');
   $('#startBtn').onclick = () => { start(a); };
 }
 
 function start(a) {
+  backBtn.classList.add('hide');
   CURRENT = { act: a, replay: null, sid: a.sid };
   replayBtn.classList.remove('hide');
   const runner = {
@@ -768,6 +787,7 @@ function start(a) {
 
 /* ---------- حالات النهاية ---------- */
 function finish() {
+  backBtn.classList.add('hide');
   const a = CURRENT.act;
   if (a) STORE.addAct(a.id, a.sid);
   replayBtn.classList.add('hide');
@@ -781,11 +801,12 @@ function finish() {
 }
 
 function showEnd() {
+  backBtn.classList.add('hide');
   replayBtn.classList.add('hide');
   homeBtn.classList.add('hide');
   VOICE.say('خلصنا النهاردة يا ميمو. شغل حلو، ونلعب تاني بكرة.', { id: 'end', rate: 0.88 });
   mount('<div class="act"><div style="width:190px;height:190px">' + art('moon') + '</div>' +
-    '<div class="momcard" style="margin-top:10px"><span class="momtag">لماما</span><p>خلصت الـ ٥ دقايق بتاعة النهاردة. التطبيق قفل الجلسة لوحده، ونكمل بكرة.</p></div>' +
+    '<div class="momcard" style="margin-top:10px"><span class="momtag">لماما</span><p>خلصنا النهاردة. التطبيق قفل الجلسة لوحده، ونكمل بكرة.</p></div>' +
     '<button class="btn ghost small" id="endHome" style="max-width:220px">تمام</button></div>', true);
   const b = $('#endHome');
   if (b) b.onclick = () => { location.hash = '#/'; };
@@ -1263,17 +1284,17 @@ function runSong(a) {
 let pinBuf = '';
 function renderMom() {
   if (state.pinOk) return renderDash();
+  backBtn.classList.add('hide');
   homeBtn.classList.remove('hide');
   replayBtn.classList.add('hide');
   pinBuf = '';
-  mount('<button class="back" id="bk">' + BACK + '</button><h1 class="title">لماما وبابا</h1>' +
+  mount('<h1 class="title">لماما وبابا</h1>' +
     '<p class="sub">الرقم السري ١٢٣٤.</p>' +
     '<div class="pinview" id="pinview"><i></i><i></i><i></i><i></i></div>' +
     '<div class="pinpad" id="pinpad">' +
     [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => '<button class="pinkey" data-k="' + n + '">' + num(n) + '</button>').join('') +
     '<button class="pinkey" data-k="c">مسح</button><button class="pinkey" data-k="0">٠</button><button class="pinkey" data-k="ok">تمام</button>' +
     '</div>');
-  $('#bk').onclick = () => { location.hash = '#/'; };
   const paint = () => $$('#pinview i').forEach((el, k) => el.classList.toggle('on', k < pinBuf.length));
   $$('#pinpad [data-k]').forEach(b => b.onclick = () => {
     const k = b.dataset.k;
@@ -1310,13 +1331,19 @@ function last7() {
 }
 
 function renderDash() {
+  backBtn.classList.add('hide');
   homeBtn.classList.remove('hide');
   replayBtn.classList.add('hide');
   const t = STORE.today();
   const counts = {};
   t.acts.forEach(a => { counts[a.sid] = (counts[a.sid] || 0) + 1; });
-  const actsList = t.acts.length
-    ? t.acts.slice().reverse().map(a => '<div class="mrow"><span><b>' + esc(actName(a.sid, a.id)) + '</b><span class="tiny">' + esc(secName(a.sid)) + '</span></span></div>').join('')
+  const byAct = {};
+  t.acts.forEach(a => { const k = a.sid + '|' + a.id; byAct[k] = byAct[k] || { sid: a.sid, id: a.id, n: 0 }; byAct[k].n++; });
+  const actRows = Object.keys(byAct).map(k => byAct[k]).reverse();
+  const actsList = actRows.length
+    ? actRows.map(x => '<div class="mrow"><span><b>' + esc(secName(x.sid)) + ' · ' + esc(actName(x.sid, x.id)) + '</b>' +
+        (x.n > 1 ? '<span class="tiny">اتعمل ' + (x.n === 2 ? 'مرتين' : num(x.n) + ' مرات') + '</span>' : '') +
+        '</span></div>').join('')
     : '<div class="mrow"><span class="tiny">لسه مفيش نشاط اتعمل النهاردة.</span></div>';
   const wk = last7();
   const maxMin = Math.max(5, ...wk.map(x => x.min));
@@ -1336,19 +1363,18 @@ function renderDash() {
   }
   if (t.secs >= SESSION_LEN - 30) sugg.push('الجلسة النهاردة كملت. ٥ دقايق كفاية، والراحة جزء من التعلّم.');
 
-  mount('<button class="back" id="bk">' + BACK + '</button><h1 class="title">لوحة ماما</h1>' +
-    '<div class="stat"><div><b>' + t.acts.length + '</b><span>نشاط اتعمل النهاردة</span></div>' +
-    '<div><b>' + Math.round(t.secs / 60) + '</b><span>دقيقة النهاردة</span></div></div>' +
+  mount('<h1 class="title">لوحة ماما</h1>' +
+    '<div class="stat"><div><b>' + num(t.acts.length) + '</b><span>أنشطة اتعملت النهاردة</span></div>' +
+    '<div><b>' + num(Math.round(t.secs / 60)) + '</b><span>دقايق النهاردة</span></div></div>' +
     '<h3 class="sec">آخر ٧ أيام</h3>' +
     '<div class="box" style="padding:12px 14px 10px"><div class="week">' + cols + '</div>' +
-    '<p class="tiny" style="margin:10px 0 2px">طول العمود = دقايق اليوم. مجموع الأسبوع: ' + weekTotal + ' دقيقة.</p></div>' +
+    '<p class="tiny" style="margin:10px 0 2px">طول العمود = دقايق اليوم. مجموع الأسبوع: ' + num(weekTotal) + ' ' + pl(weekTotal, 'دقيقة', 'دقيقتين', 'دقايق', 'دقيقة') + '.</p></div>' +
     '<h3 class="sec">اتعمل النهاردة</h3><div class="box">' + actsList + '</div>' +
     '<h3 class="sec">إيه اللي يكرره بكرة</h3><div class="hintbox">' +
     sugg.map(s => '<p style="margin:4px 0">' + esc(s) + '</p>').join('') + '</div>' +
     '<p class="tiny">مفيش درجات ولا نجوم ولا نسبة إتقان هنا، وده مقصود: الطفل في السنتين ونص مش بيفهمهم. المهم إنه يسمع الكلمة ويدوس ويشوف نتيجة فعلته.</p>' +
     '<div style="display:flex;gap:10px;margin-top:16px"><button class="btn ghost small" id="newSess">جلسة جديدة</button>' +
     '<button class="btn ghost small" id="wipe">مسح البيانات</button></div>');
-  $('#bk').onclick = () => { location.hash = '#/'; };
   $('#newSess').onclick = () => { TIMER.reset(); location.hash = '#/'; };
   $('#wipe').onclick = () => {
     if (confirm('هيتشال كل سجل الأيام من الجهاز. متأكد؟')) { STORE.reset(); TIMER.reset(); renderDash(); }
