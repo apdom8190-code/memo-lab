@@ -417,43 +417,39 @@ ART.icHaraka = '<svg viewBox="0 0 100 100">' +
    مفردات - الاسم اللي بنقوله والصوت بتاع الحيوان
    ============================================================ */
 const WORDS = {
-  dog:   { art: 'dog',   name: 'كلب',   sound: 'هَو هَو' },
-  cat:   { art: 'cat',   name: 'قطة',   sound: 'مياو' },
-  cow:   { art: 'cow',   name: 'بقرة',  sound: 'مُوو' },
-  duck:  { art: 'duck',  name: 'بطة',   sound: 'بَط بَط' },
-  sheep: { art: 'sheep', name: 'خروف',  sound: 'مَاع' },
-  bird:  { art: 'bird',  name: 'طير',   sound: 'كوكو' },
-  fish:  { art: 'fish',  name: 'سمكة',  sound: '' },
-  apple: { art: 'apple', name: 'تفاحة', sound: '' },
-  banana:{ art: 'banana',name: 'موزة',  sound: '' },
-  cup:   { art: 'cup',   name: 'كوباية',sound: '' },
-  shoe:  { art: 'shoe',  name: 'جزمة',  sound: '' },
-  ball:  { art: 'ball',  name: 'كورة',  sound: '' },
-  sun:   { art: 'sun',   name: 'شمس',   sound: '' },
-  moon:  { art: 'moon',  name: 'قمر',   sound: '' },
-  star:  { art: 'star',  name: 'نجمة',  sound: '' },
-  flower:{ art: 'flower',name: 'وردة',  sound: '' },
-  car:   { art: 'car',   name: 'عربية', sound: '' },
-  tree:  { art: 'tree',  name: 'شجرة',  sound: '' }
+  dog:   { art: 'dog',   name: 'كلب',    def: 'الكلب',   g: 'm', sound: 'هَو هَو' },
+  cat:   { art: 'cat',   name: 'قطة',    def: 'القطة',   g: 'f', sound: 'مياو' },
+  cow:   { art: 'cow',   name: 'بقرة',   def: 'البقرة',  g: 'f', sound: 'مُوو' },
+  duck:  { art: 'duck',  name: 'بطة',    def: 'البطة',   g: 'f', sound: 'بَط بَط' },
+  sheep: { art: 'sheep', name: 'خروف',   def: 'الخروف',  g: 'm', sound: 'مَاع' },
+  bird:  { art: 'bird',  name: 'طير',    def: 'الطير',   g: 'm', sound: 'كوكو' },
+  fish:  { art: 'fish',  name: 'سمكة',   def: 'السمكة',  g: 'f', sound: '' },
+  apple: { art: 'apple', name: 'تفاحة',  def: 'التفاحة', g: 'f', sound: '' },
+  banana:{ art: 'banana',name: 'موزة',   def: 'الموزة',  g: 'f', sound: '' },
+  cup:   { art: 'cup',   name: 'كوباية', def: 'الكوباية',g: 'f', sound: '' },
+  shoe:  { art: 'shoe',  name: 'جزمة',   def: 'الجزمة',  g: 'f', sound: '' },
+  ball:  { art: 'ball',  name: 'كورة',   def: 'الكورة',  g: 'f', sound: '' },
+  sun:   { art: 'sun',   name: 'شمس',    def: 'الشمس',   g: 'f', sound: '' },
+  moon:  { art: 'moon',  name: 'قمر',    def: 'القمر',   g: 'm', sound: '' },
+  star:  { art: 'star',  name: 'نجمة',   def: 'النجمة',  g: 'f', sound: '' },
+  flower:{ art: 'flower',name: 'وردة',   def: 'الوردة',  g: 'f', sound: '' },
+  car:   { art: 'car',   name: 'عربية',  def: 'العربية', g: 'f', sound: '' },
+  tree:  { art: 'tree',  name: 'شجرة',   def: 'الشجرة',  g: 'f', sound: '' }
 };
 
 const COLORS = {
-  red:    { art: 'cRed',    name: 'أحمر' },
-  blue:   { art: 'cBlue',   name: 'أزرق' },
-  yellow: { art: 'cYellow', name: 'أصفر' },
-  green:  { art: 'cGreen',  name: 'أخضر' }
+  red:    { art: 'cRed',    name: 'أحمر',  def: 'الأحمر' },
+  blue:   { art: 'cBlue',   name: 'أزرق',  def: 'الأزرق' },
+  yellow: { art: 'cYellow', name: 'أصفر',  def: 'الأصفر' },
+  green:  { art: 'cGreen',  name: 'أخضر',  def: 'الأخضر' }
 };
 
 const SHAPES = {
-  circ: { art: 'circ', name: 'دايرة' },
-  sq:   { art: 'sq',   name: 'مربع' },
-  tri:  { art: 'tri',  name: 'مثلث' }
+  circ: { art: 'circ', name: 'دايرة', def: 'الدايرة' },
+  sq:   { art: 'sq',   name: 'مربع',  def: 'المربع' },
+  tri:  { art: 'tri',  name: 'مثلث',  def: 'المثلث' }
 };
 
-/* ============================================================
-   الأقسام والأنشطة
-   mom = السطر الواحد اللي ماما تقراه قبل ما تدي الطفل الموبايل
-   ============================================================ */
 const SECTIONS = [
   {
     id: 'kalem', title: 'الكلام', icon: 'icKalem',
@@ -468,7 +464,7 @@ const SECTIONS = [
         mom: 'دوس على الحيوان واسمع الصوت، وقلد الصوت معاه.',
         items: ['dog', 'cat', 'cow', 'duck', 'sheep', 'bird'] },
       { id: 'l4', title: 'أغنية الجسم', tile: 'face', type: 'song',
-        mom: 'قفوا مع بعض: راس، كتاف، ركب، صوابع رجلك. غنوا واقفوا واقفوا كل جزء بإيديكم.',
+        mom: 'قفوا مع بعض: راس، كتاف، ركب، صوابع رجلك. غنوا واقفوا على كل جزء بإيديكم.',
         song: 'body' }
     ]
   },
@@ -525,8 +521,8 @@ const SECTIONS = [
       { id: 'm2', title: 'دوس على الكورة', tile: 'ball', type: 'chase',
         mom: 'خليه يتبع الكورة بإيده ويدوس عليها. لو داس جنبها ساعد إيده مرة واحدة.',
         taps: 3 },
-      { id: 'm3', title: 'خبط كده', tile: 'hands', type: 'clap',
-        mom: 'خبطوا مع بعض على الإيقاع: واحد، اتنين، تلاتة.',
+      { id: 'm3', title: 'سقّف معايا', tile: 'hands', type: 'clap',
+        mom: 'سقّفوا مع بعض على الإيقاع: واحد، اتنين، تلاتة.',
         beats: 3 }
     ]
   }
@@ -536,7 +532,7 @@ const PRAISE = ['برافو', 'أيوه كده', 'حلو أوي', 'شاطر يا
 const GESTURES = {
   wave: { say: 'وريني إيدك... باي باي', label: 'باي باي' },
   clap: { say: 'كفّق كده... كفّق', label: 'كفّق' },
-  kiss: { say: 'بوس الطير... باي باي', label: 'بوس' }
+  kiss: { say: 'ابعت بوسة... باي باي', label: 'بوسة' }
 };
 
 (function () {
@@ -642,6 +638,7 @@ const VOICE = (() => {
     if (!text) return;
     const o = opts || {};
     const job = { text: text, id: o.id || '__ui', lang: o.lang || 'ar-EG', rate: o.rate || 0.9, slow: !!o.slow };
+    if (window.__memoLog) window.__memoLog.push({ id: job.id, text: job.text, rate: job.rate });
     if (!unlocked) { queue = job; return; }
     play(job);
   }
@@ -818,7 +815,7 @@ function runTapname(a) {
   }
   btn.onclick = () => {
     const w = WORDS[items[i]];
-    VOICE.say(a.sound ? (w.name + ' بيقول ' + w.sound) : (w.name + '... ' + w.name), { id: a.id + '-w' + i, rate: 0.78 });
+    VOICE.say(a.sound ? (w.def + ' ' + (w.g === 'f' ? 'بتقول ' : 'بيقول ') + w.sound) : (w.name + '... ' + w.name), { id: a.id + '-w' + i, rate: 0.78 });
     btn.classList.add('bounce');
     setTimeout(() => {
       i++;
@@ -845,7 +842,7 @@ function runChoose2(a) {
   mountEl(wrap, true);
 
   let target, other;
-  function prompt() { VOICE.say('فين ' + meta[target].name + '؟', { id: a.id + '-q' + r, rate: 0.85 }); }
+  function prompt() { VOICE.say('فين ' + (meta[target].def || meta[target].name) + '؟', { id: a.id + '-q' + r, rate: 0.85 }); }
 
   function round() {
     locked = false;
@@ -863,7 +860,7 @@ function runChoose2(a) {
     if (k === target) {
       locked = true;
       b.classList.add('ok');
-      VOICE.say(meta[target].name + '! ' + PRAISE[Math.floor(Math.random() * PRAISE.length)], { id: a.id + '-ok' + r, rate: 0.88 });
+      VOICE.say((meta[target].def || meta[target].name) + '! ' + PRAISE[Math.floor(Math.random() * PRAISE.length)], { id: a.id + '-ok' + r, rate: 0.88 });
       setTimeout(() => {
         r++;
         if (r >= rounds.length) finish();
@@ -871,7 +868,7 @@ function runChoose2(a) {
       }, 1500);
     } else {
       b.classList.add('no');
-      VOICE.say('ده ' + meta[other].name + '. ' + meta[target].name + ' هنا', { id: a.id + '-no' + r, rate: 0.8 });
+      VOICE.say('ده ' + meta[other].name + '. ' + (meta[target].def || meta[target].name) + ' هنا', { id: a.id + '-no' + r, rate: 0.8 });
       const right = $('[data-k="' + target + '"]', box);
       if (right) right.classList.add('pulse');
       setTimeout(() => { b.classList.remove('no'); if (right) right.classList.remove('pulse'); }, 2600);
@@ -983,11 +980,11 @@ function runSame(a) {
     if (b.dataset.k === target) {
       locked = true;
       b.classList.add('ok');
-      VOICE.say('أيوه! ' + COLORS[target].name, { id: a.id + '-ok', rate: 0.88 });
+      VOICE.say('أيوه! ' + COLORS[target].def, { id: a.id + '-ok', rate: 0.88 });
       setTimeout(finish, 1500);
     } else {
       b.classList.add('no');
-      VOICE.say('ده ' + COLORS[b.dataset.k].name + '. ' + COLORS[target].name + ' هنا', { id: a.id + '-no', rate: 0.8 });
+      VOICE.say('ده ' + COLORS[b.dataset.k].name + '. ' + COLORS[target].def + ' هنا', { id: a.id + '-no', rate: 0.8 });
       setTimeout(() => b.classList.remove('no'), 2200);
     }
   });
@@ -1029,7 +1026,7 @@ function runFit(a) {
       }, 1900);
     };
   }
-  function prompt() { VOICE.say('دوس على ' + SHAPES[shapes[i]].name, { id: a.id + '-p' + i, rate: 0.86 }); }
+  function prompt() { VOICE.say('دوس على ' + SHAPES[shapes[i]].def, { id: a.id + '-p' + i, rate: 0.86 }); }
   paint();
   setTimeout(prompt, 300);
   CURRENT.replay = prompt;
@@ -1209,7 +1206,7 @@ function runClap(a) {
   const hands = btn.querySelector('.claphands');
   wrap.appendChild(btn);
   mountEl(wrap, true);
-  const prompt = () => VOICE.say('خبط كده... خبطة', { id: a.id, rate: 0.85 });
+  const prompt = () => VOICE.say('سقّف معايا... كفّق', { id: a.id, rate: 0.85 });
   btn.onclick = () => {
     n++;
     hands.classList.remove('clap');
