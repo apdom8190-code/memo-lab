@@ -1,0 +1,16 @@
+{
+  "name": "ميمو الصغير",
+  "short_name": "ميمو",
+  "description": "أنشطة تفاعلية لميمو (سنتين ونص): كلام، أرقام ١-٢-٣، ألوان وأشكال، ملاحظة، حركة. لمسة واحدة في المرة وصوت مصري.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2F6F4",
+  "theme_color": "#0F4C3A",
+  "icons": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
